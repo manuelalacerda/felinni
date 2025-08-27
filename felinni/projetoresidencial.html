@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Felinni</title>
+
+    <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon" />
+
+    <link rel="stylesheet" href="css/reset.css" />
+
+    <link rel="stylesheet" href="css/slick.css" />
+
+    <link rel="stylesheet" href="css/slick-theme.css" />
+
+    <link rel="stylesheet" href="css/estilo.css" />
+
+    <link rel="stylesheet" href="css/responsivo.css" />
+  </head>
+
+  <body class="concreto">
+    <header>
+      <div class="site">
+        <!--Inicío do Topo 1-->
+
+        <img src="img/logoriginal.png" alt="logobranca" />
+
+        <button class="abrir-menu"></button>
+        <nav class="menu">
+          <button class="fechar-menu"></button>
+
+          <ul>
+            <!--Abre uma lista-->
+
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./historia.html">Historia</a></li>
+            <li class="subMenu">
+              <a href="#">Projetos</a>
+              <ul>
+                <!--Abrir uma nova ul para criar sub-itens da lista "Projetos"-->
+                <li><a href="./projetoresidencial.html">Residencial</a></li>
+                <li><a href="./projetoempresarial.html">Empresarial</a></li>
+                <li><a href="./projeto3d.html">3D</a></li>
+              </ul>
+              <!--Fecha os sub-tópicos-->
+            </li>
+            <!--Fecha os itens da lista-->
+            <li><a href="./contato.html">Contato</a></li>
+
+            <button>Login</button>
+          </ul>
+          <!--Fecha a ul Principal-->
+        </nav>
+      </div>
+      <!--Fim do Topo 1-->
+    </header>
+
+    <div class="site">
+      <div class="projetoresidencial">
+        <h1>Projetos Residencial</h1>
+      </div>
+
+      <a
+        class="gallery-link"
+        href="./img/logobranca.png"
+        data-caption="Legenda da Imagem 1"
+      >
+        <img class="gallery-img" src="./img/logobranca.png" alt="Imagem 1" />
+      </a>
+      <a
+        class="gallery-link"
+        href="./img/logopreta.png"
+        data-caption="Legenda da Imagem 2"
+      >
+        <img
+          class="gallery-img"
+          src="./img/logopreta.png"
+          alt="Imagem do banner tamanho 1920 x 700 cor azul claro"
+        />
+      </a>
+      <a
+        class="gallery-link"
+        href="./img/logoriginal.png"
+        data-caption="Legenda da Imagem 3"
+      >
+        <img
+          class="gallery-img"
+          src="./img/logoriginal.png"
+          alt="Imagem do banner tamanho 1920px"
+        />
+      </a>
+
+      <div class="lightbox">
+        <span class="close-button" onclick="hideLightbox()">&times;</span>
+        <img id="lightbox-img" src="" alt="" />
+        <span class="arrow-button left" onclick="prevImage()">&#10094;</span>
+        <span class="arrow-button right" onclick="nextImage()">&#10095;</span>
+      </div>
+    </div>
+    <footer class="rodape">
+      <div class="site">
+        <h2>Contato</h2>
+
+        <ul>
+          <li>
+            <a href="#"><img src="img/iconeface.png" alt="" /></a>
+          </li>
+          <li>
+            <a href="#"><img src="img/iconeInsta.png" alt="" /></a>
+          </li>
+          <li>
+            <a href="#"><img src="img/iconeLinkcerto.png" alt="" /></a>
+          </li>
+        </ul>
+
+        <a class="telefone" href="tel:+5511999999999"
+          >Telefone: (11) 99999-9999</a
+        >
+
+        <div class="copyright">
+          <ul>
+            <img src="img/icone.copyright.png" alt="" />
+            <p>Copyright - 2023 - Fellini</p>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <div class="whats">
+      <a href="https://wa.me/5511948968759" target="_blank">
+        <img src="img/iconeWhatsRodape.png" alt="icone whatsApp flutuante" />
+      </a>
+    </div>
+
+    <script>
+      var images = document.querySelectorAll(".gallery-link");
+      var lightbox = document.querySelector(".lightbox");
+      var lightboxImg = document.getElementById("lightbox-img");
+      var currentIndex = 0;
+      var intervalID;
+
+      images.forEach(function (image, index) {
+        image.addEventListener("click", function (event) {
+          event.preventDefault();
+          currentIndex = index;
+          showImage(image.getAttribute("href"));
+        });
+      });
+
+      function showImage(src) {
+        lightboxImg.src = src;
+        lightbox.style.display = "flex";
+        setTimeout(function () {
+          lightboxImg.style.opacity = "1";
+        }, 100);
+        // Inicia o intervalo para passagem automática das imagens
+        startInterval();
+      }
+
+      function hideLightbox() {
+        lightboxImg.style.opacity = "0";
+        setTimeout(function () {
+          lightbox.style.display = "none";
+        }, 500);
+        // Limpa o intervalo quando o lightbox é fechado
+        clearInterval(intervalID);
+      }
+
+      function nextImage() {
+        currentIndex = (currentIndex + 1) % images.length;
+        showImage(images[currentIndex].getAttribute("href"));
+      }
+
+      function prevImage() {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        showImage(images[currentIndex].getAttribute("href"));
+      }
+
+      function startInterval() {
+        clearInterval(intervalID); // Limpa o intervalo existente
+        var intervalo = 3000; // Intervalo em milissegundos (3 segundos)
+        intervalID = setInterval(nextImage, intervalo);
+      }
+    </script>
+
+    <!--Biblioteca-->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+
+    <!--tirou Type/ trocou o arquivo para js-->
+
+    <script src="js/slick.min.js"></script>
+
+    <!--trocou a pasta para js/ chamou animacoes-->
+
+    <script src="js/animacoes.js"></script>
+  </body>
+</html>
